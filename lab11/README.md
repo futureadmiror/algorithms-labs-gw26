@@ -344,7 +344,7 @@ After round 3, BFS cannot reach `t`. Which vertices can it reach? Use them
 as `S`. List the edges from `S` to `T` and add their capacities. How does
 this compare with the total flow?
 
-**TODO**
+ BFS can reach  s, A, and B with the cut S = {s, A, B} and T = {t} with total cut capacity of 17.
 
 ### 3.2 Implementation and analysis
 
