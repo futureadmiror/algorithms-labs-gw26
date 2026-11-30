@@ -338,7 +338,7 @@ Use the lecture network with `s = 0`, `A = 1`, `B = 2`, and `t = 3`:
 |---|---|---|---|
 | 1 | `s -> A -> t` | 7 | 7 |
 | 2 | `s -> B -> t` | 8 | 15 |
-| 3 | `s -> A  -> B -> t` | 2 | 18 |
+| 3 | `s -> A  -> B -> t` | 2 | 17 |
 
 After round 3, BFS cannot reach `t`. Which vertices can it reach? Use them
 as `S`. List the edges from `S` to `T` and add their capacities. How does
@@ -357,19 +357,19 @@ flow matrix. Keep `capacity` unchanged.
 1.  Why do we add `b` to `residual[v][u]`? What can go wrong without
     backward edges?
 
-    **TODO**
+    We add b to the backward edge so that previously sent flow can be reversed or rerouted if a better path is found.
 
 2.  Consider the diamond network with `s -> A`, `s -> B`, `A -> t`, and
     `B -> t`, each with capacity `C`, plus `A -> B` with capacity 1. How
     many rounds does Edmonds–Karp take? Why could a version that picks *any*
     augmenting path take `2C` rounds?
 
-    **TODO**
+    Edmonds–Karp takes 2 rounds because BFS chooses the shortest augmenting paths which sends C units through each direct path. A version that picks any augmenting path could take 2C rounds because it could choose paths that only allow 1 unit of flow at a time.
 
 3.  Edmonds–Karp performs `O(VE)` rounds, and each call to `bfs_path` may
     scan the whole matrix. Give the total running time.
 
-    **TODO**
+    The total running time is O(V^3E) because there are O(VE) rounds and each BFS takes O(V^2) time when using an adjacency matrix.
 
 ---
 
