@@ -2,15 +2,33 @@
 
 
 def knapsack_table(weights, values, capacity):
-    """Return optimal values for every item prefix and capacity."""
-    # TODO 1.2A: implement the corresponding README pseudocode
-    raise NotImplementedError("Complete knapsack_table")
+    n = len(weights)
+    dp = [[0 for w in range(W + 1)] for i in range(n + 1)]
+
+    for i in range(1, n + 1):
+        weight = weights[i - 1]
+        value = values[i - 1]
+
+        for w in range(1, W + 1):
+            dp[i][w] = dp[i - 1][w]
+
+            if weight <= w:
+                dp[i][w] = max(dp[i][w], value + dp[i - 1][w - weight])
+
+    return dp
 
 
-def knapsack_items(dp, weights, capacity):
-    """Return increasing item indices; skip the current item on ties."""
-    # TODO 1.2B: implement the corresponding README pseudocode
-    raise NotImplementedError("Complete knapsack_items")
+def knapsack_items(dp, weights, W):
+    chosen = []
+    w = W
+
+    for i in range(len(weights), 0, -1):
+        if dp[i][w] != dp[i - 1][w]:
+            chosen.append(i - 1)
+            w -= weights[i - 1]
+
+    chosen.reverse()
+    return chosen
 
 
 def lcs_table(x, y):
