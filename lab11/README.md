@@ -258,12 +258,14 @@ Empty input strings are valid and have an empty LCS. Keep inputs unchanged.
 1.  For strings of lengths `m` and `n`, derive the table's time and space
     bounds and the traceback time.
 
-    **TODO**
+    O(mn) because we calculate each cell in a table with m rows and n columns.
+    O(mn) to store the table
+    O(m+n) because we move through the table at most m+n steps.
 
-2.  If we only needed the length, which rows would we need to keep while
+3.  If we only needed the length, which rows would we need to keep while
     computing a new row?
 
-    **TODO**
+   We would only need to keep the previous row and the current row because  each cell only depends on the cell directly above, the cell to the left, and the cell diagonally above left.
 
 ---
 
