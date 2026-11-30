@@ -143,18 +143,20 @@ Keep all inputs unchanged.
 1.  Derive the time and space bounds for building the table in terms of `n`
     and `W`. Give the traceback time separately.
 
-    **TODO**
+    O (nW) We have n rows and W capacity columns and each cell takes constant time to calculate.
+    O (nW) The table contains (n+1)(W+1) cells.
+    O (n) We go through each item once
 
-2.  A positive capacity stored in `b` binary bits can be as large as
+3.  A positive capacity stored in `b` binary bits can be as large as
     `2^b - 1`. Why is the table algorithm called *pseudo-polynomial*? What
     happens to its number of columns as `b` grows?
 
-    **TODO**
+   The algorithm is called pseudo-polynomial because its runtime depends on the  value of W instead of the number of bits used to represent it. As b increases the number of columns can grow exponentially because W can be as large as 2^b - 1
 
-3.  Memoization would instead start at `dp[n][W]` and save only the cells
+4.  Memoization would instead start at `dp[n][W]` and save only the cells
     that the recursion reaches. Give one advantage of each approach.
 
-    **TODO**
+    Tabulation avoids recursion overhead by building the table in a predictable order. Memoization can save time by only calculating the cells that are actually reached during recursion.
 
 ---
 
