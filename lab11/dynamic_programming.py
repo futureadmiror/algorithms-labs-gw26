@@ -48,9 +48,22 @@ def lcs_table(x, y):
 
 
 def lcs_sequence(c, x, y):
-    """Return one LCS, moving up on mismatch ties."""
-    # TODO 2.2B: implement the corresponding README pseudocode
-    raise NotImplementedError("Complete lcs_sequence")
+    i = len(x)
+    j = len(y)
+    letters = []
+
+    while i > 0 and j > 0:
+        if x[i - 1] == y[j - 1]:
+            letters.append(x[i - 1])
+            i -= 1
+            j -= 1
+        elif c[i - 1][j] >= c[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+
+    letters.reverse()
+    return "".join(letters)
 
 
 if __name__ == "__main__":
