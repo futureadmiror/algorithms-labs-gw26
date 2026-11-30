@@ -228,6 +228,18 @@ provided so you can focus on the traceback.
 made, and any character recorded. Stop when either index reaches zero.
 Give the final subsequence. Explain the move from `(3, 4)` using the two
 neighboring values.
+• (4, 5): x[4] = 'B', y[5] = 'B' Match ---Move diagonal to (3, 4) record 'B'
+• (3, 4): x[3] = 'C', y[4] = 'A' Mismatch---- → Move left to (3, 3)
+• (3, 3): x[3] = 'C', y[3] = 'C' (Match --- Move diagonal to (2, 2) record 'C'
+• (2, 2): x[2] = 'B', y[2] = 'D' (mismatch--- Move left to (2, 1)
+• (2, 1): x[2] = 'B', y[1] = 'B' (Match --- Move diagonal to (1, 0) record 'B'
+• (1, 0): Stop at j = 0
+
+-For  (3, 4), 'C' and 'A' don't match, so we compare the cell above (2, 4) = 1 and the cell to the left (3, 3) = 2 so since 2 > 1 we move left to (3, 3).
+
+
+
+
 
 **TODO**
 
