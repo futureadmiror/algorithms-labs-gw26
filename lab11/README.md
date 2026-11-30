@@ -101,12 +101,12 @@ skipping the item, the value for taking it, and the resulting cell value.
 
 | Cell | Skip | Take | Result |
 |---|---|---|---|
-| `dp[2][5]` | TODO | TODO | TODO |
-| `dp[2][10]` | TODO | TODO | TODO |
-| `dp[3][10]` | TODO | TODO | TODO |
+| `dp[2][5]` | `0` | `20` | `20` |
+| `dp[2][10]` | ``30 | `20` | `30` |
+| `dp[3][10]` | `30` | `40` | `40` |
 
 Which items produce the final answer? Give their total weight and value.
-
+`Items 2 and 3 produce the final value of 40 with weight of 10.`
 **TODO**
 
 ### Recover the selected items
